@@ -72,5 +72,10 @@
     }
   }
 
-  aggiorna("", null);
+  // Arrivo da una proposta su misura (?nome=...): l'insegna e il modulo hanno già il nome dell'attività.
+  var nomeDaLink = "";
+  try {
+    nomeDaLink = (new URLSearchParams(location.search).get("nome") || "").slice(0, 60);
+  } catch (err) { /* browser molto vecchi: niente precompilazione */ }
+  aggiorna(nomeDaLink, null);
 })();

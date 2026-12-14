@@ -72,6 +72,14 @@
     }
   }
 
+  // Testi con una scadenza (data-fino="AAAA-MM-GG"): la frase a tempo si vede solo fino a quel giorno compreso.
+  // Senza JavaScript, o dopo la scadenza, resta il testo senza data scritto nella pagina.
+  document.querySelectorAll("[data-fino][data-testo-fino]").forEach(function (el) {
+    var p = el.getAttribute("data-fino").split("-");
+    var fine = new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59);
+    if (!isNaN(fine) && new Date() <= fine) el.textContent = el.getAttribute("data-testo-fino");
+  });
+
   // Arrivo da una proposta su misura (?nome=...): l'insegna e il modulo hanno già il nome dell'attività.
   var nomeDaLink = "";
   try {
